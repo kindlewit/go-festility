@@ -15,7 +15,7 @@ func SetupRouter(router *gin.Engine) {
 	router.GET("/movie/:id", movie.HandleGetMovie)
 
 	router.POST("/fest", festival.HandleCreateFest)
-	router.GET("/fest", festival.HandleGetBulkFestivals)
+	router.GET("/fest", festival.HandleGetManyFestivals)
 	router.GET("/fest/:id", festival.HandleGetFest)
 
 	// router.GET("/fest/:id/screen", handlers.HandleGetFestScreens)

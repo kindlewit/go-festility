@@ -2,10 +2,15 @@ package festival
 
 import (
 	"net/http"
+	"strconv"
 
 	"github.com/gin-gonic/gin"
 	"github.com/kindlewit/go-festility/src/constants"
 )
+
+var service = FestivalService{
+	repo: repo,
+}
 
 // Handles request to create one festival.
 func HandleCreateFest(c *gin.Context) {
@@ -18,7 +23,7 @@ func HandleCreateFest(c *gin.Context) {
 		return
 	}
 
-	success, err = CreateFestival(body)
+	success, err = service.CreateFestival(body)
 	if err != nil {
 		constants.HandleError(c, err)
 		return
@@ -35,7 +40,7 @@ func HandleCreateFest(c *gin.Context) {
 func HandleGetFest(c *gin.Context) {
 	festId := c.Param("id")
 
-	resp, err := GetFestival(festId)
+	resp, err := service.GetFestival(festId)
 	if err != nil {
 		constants.HandleError(c, err)
 		return
@@ -45,11 +50,25 @@ func HandleGetFest(c *gin.Context) {
 	return
 }
 
-func HandleGetBulkFestivals(c *gin.Context) {
+func HandleGetManyFestivals(c *gin.Context) {
 	var err error
 	var resp []Fest
 
-	resp, err = GetBulkFestivals()
+	var optionals []int64
+
+	limit, err := strconv.ParseInt(c.Query("limit"), 10, 64)
+	if err != nil {
+		limit = constants.SlotPageLimit
+	}
+	optionals = append(optionals, limit)
+
+	skip, err := strconv.ParseInt(c.Query("skip"), 10, 64)
+	if err != nil {
+		skip = 0
+	}
+	optionals = append(optionals, skip)
+
+	resp, err = service.GetManyFestivals(optionals...)
 	if err != nil {
 		constants.HandleError(c, err)
 		return
