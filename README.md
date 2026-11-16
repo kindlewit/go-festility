@@ -7,6 +7,10 @@
 `GOROOT=go/installed/dir`
 
 ```
+go mod vendor
+
+# THEN 
+
 go build
 ```
 

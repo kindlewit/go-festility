@@ -5,6 +5,7 @@
 # BUILD FILES & FOLDERS
 bin/*
 vendor/
+build/*
 fest-slotter
 festility
 go-festility

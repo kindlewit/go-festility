@@ -4,10 +4,13 @@
     "festility",
     "mongodb",
     "go-festility",
+    "upsert",
+    "upserted"
   ],
   "ignoreWords": [
     "mongosh",
     "gonic",
-    "stretchr"
+    "stretchr",
+    "resp"
   ]
 }
