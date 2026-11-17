@@ -6,6 +6,7 @@ import (
 
 	"github.com/kindlewit/go-festility/src/constants"
 	"github.com/kindlewit/go-festility/src/infrastructure/testutil"
+	"github.com/kindlewit/go-festility/src/utils"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -23,7 +24,7 @@ func TestBuildPaginationOptions(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			opts := buildPaginationOptions(tt.optionals...)
+			opts := utils.BuildPaginationOptions(tt.optionals...)
 			if !assert.NotNil(t, opts.Limit) || !assert.NotNil(t, opts.Skip) {
 				return
 			}

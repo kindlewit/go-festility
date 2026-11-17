@@ -3,6 +3,7 @@ package festival
 import (
 	"github.com/kindlewit/go-festility/src/constants"
 	infra "github.com/kindlewit/go-festility/src/infrastructure"
+	"github.com/kindlewit/go-festility/src/utils"
 )
 
 type IService interface {
@@ -53,7 +54,7 @@ func (service FestivalService) GetFestival(festId string) (doc Fest, err error) 
 // Fetches all festival records by query.
 func (service FestivalService) GetManyFestivals(optionals ...int64) (docs []Fest, err error) {
 	query := infra.Query{}
-	opts := buildPaginationOptions(optionals...)
+	opts := utils.BuildPaginationOptions(optionals...)
 
 	cursor, err := service.repo.RetrieveMany(query, opts)
 	if err != nil {
