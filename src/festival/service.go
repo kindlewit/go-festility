@@ -29,7 +29,14 @@ func (service FestivalService) CreateFestival(data Fest) (bool, error) {
 	}
 
 	result, err := service.repo.Insert(data)
-	return result.ID != nil, constants.DetermineInternalErrMsg(err)
+	if err != nil {
+		return false, constants.DetermineInternalErrMsg(err)
+	}
+	if result == nil {
+		return false, constants.ErrMongo
+	}
+
+	return result.ID != nil, nil
 }
 
 // Fetches one festival record by fest id.
