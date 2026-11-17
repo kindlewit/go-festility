@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/kindlewit/go-festility/constants"
+	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/mongo"
 	"go.mongodb.org/mongo-driver/mongo/options"
 )
@@ -109,6 +110,7 @@ func (repo MongoRepository[T]) InsertMany(data []interface{}) (*InsertResult, er
 
 func (repo MongoRepository[T]) Count(query Query) (int64, error) {
 	client := repo.db.Connect()
+	filter := bson.M(query)
 	collection := client.Database(constants.DatabaseName).Collection(repo.tableName)
 
 	// Create context
@@ -116,20 +118,21 @@ func (repo MongoRepository[T]) Count(query Query) (int64, error) {
 	defer cancel()
 	defer repo.db.Disconnect(ctx)
 
-	return collection.CountDocuments(ctx, query)
+	return collection.CountDocuments(ctx, filter)
 }
 
 // Retrieves one record from a table matching the query.
 func (repo MongoRepository[T]) Retrieve(query Query) (*T, error) {
 	var result T
 	client := repo.db.Connect()
+	filter := bson.M(query)
 	collection := client.Database(constants.DatabaseName).Collection(repo.tableName)
 
 	// Create context
 	ctx, cancel := context.WithTimeout(context.Background(), constants.QueryTimeout)
 	defer cancel()
 
-	err := collection.FindOne(ctx, query).Decode(&result)
+	err := collection.FindOne(ctx, filter).Decode(&result)
 	defer repo.db.Disconnect(ctx)
 
 	if err != nil {
@@ -146,13 +149,14 @@ func (repo MongoRepository[T]) RetrieveMany(query Query, opts interface{}) (Curs
 	}
 	// TODO: optimize search using options parameter
 	client := repo.db.Connect()
+	filter := bson.M(query)
 	collection := client.Database(constants.DatabaseName).Collection(repo.tableName)
 
 	// Create context
 	ctx, cancel := context.WithTimeout(context.Background(), constants.QueryTimeout)
 	defer cancel()
 
-	cursor, err := collection.Find(ctx, query, findOpts)
+	cursor, err := collection.Find(ctx, filter, findOpts)
 	defer repo.db.Disconnect(ctx)
 
 	if err != nil {
@@ -164,13 +168,14 @@ func (repo MongoRepository[T]) RetrieveMany(query Query, opts interface{}) (Curs
 // Replaces one record in a table.
 func (repo MongoRepository[T]) Replace(query Query, replacement interface{}) (*UpdateResult, error) {
 	client := repo.db.Connect()
+	filter := bson.M(query)
 	collection := client.Database(constants.DatabaseName).Collection(repo.tableName)
 
 	// Create context
 	ctx, cancel := context.WithTimeout(context.Background(), constants.QueryTimeout)
 	defer cancel()
 
-	result, err := collection.ReplaceOne(ctx, query, replacement)
+	result, err := collection.ReplaceOne(ctx, filter, replacement)
 	defer repo.db.Disconnect(ctx)
 
 	if err != nil {
@@ -187,13 +192,14 @@ func (repo MongoRepository[T]) Replace(query Query, replacement interface{}) (*U
 // Removes one record from a table.
 func (repo MongoRepository[T]) DeleteOne(query Query) (*DeleteResult, error) {
 	client := repo.db.Connect()
+	filter := bson.M(query)
 	collection := client.Database(constants.DatabaseName).Collection(repo.tableName)
 
 	// Create context
 	ctx, cancel := context.WithTimeout(context.Background(), constants.QueryTimeout)
 	defer cancel()
 
-	result, err := collection.DeleteOne(ctx, query)
+	result, err := collection.DeleteOne(ctx, filter)
 	defer repo.db.Disconnect(ctx)
 
 	if err != nil {

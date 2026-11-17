@@ -3,7 +3,6 @@ package festival
 import (
 	"github.com/kindlewit/go-festility/src/constants"
 	infra "github.com/kindlewit/go-festility/src/infrastructure"
-	"go.mongodb.org/mongo-driver/bson"
 )
 
 type FestivalService struct {
@@ -13,7 +12,7 @@ type FestivalService struct {
 // Creates new festival record & returns inserted ID.
 func (service FestivalService) CreateFestival(data Fest) (bool, error) {
 	// Ensure no other record has the same ID (duplicate)
-	query := infra.Query(bson.M{"id": data.Id})
+	query := infra.Query{"id": data.Id}
 	count, err := service.repo.Count(query)
 	if err != nil {
 		return false, constants.DetermineInternalErrMsg(err)
@@ -29,7 +28,7 @@ func (service FestivalService) CreateFestival(data Fest) (bool, error) {
 
 // Fetches one festival record by fest id.
 func (service FestivalService) GetFestival(festId string) (doc Fest, err error) {
-	query := infra.Query(bson.M{"id": festId})
+	query := infra.Query{"id": festId}
 	data, err := service.repo.Retrieve(query)
 	if err != nil {
 		return doc, constants.DetermineInternalErrMsg(err)
