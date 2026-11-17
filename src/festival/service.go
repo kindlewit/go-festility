@@ -6,7 +6,7 @@ import (
 )
 
 type FestivalService struct {
-	repo infra.Repository[Fest]
+	repo infra.IRepository[Fest]
 }
 
 // Creates new festival record & returns inserted ID.

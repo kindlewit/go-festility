@@ -9,8 +9,8 @@ import (
 )
 
 type CinemaScreenService struct {
-	cinemas infra.Repository[Cinema]
-	screens infra.Repository[Screen]
+	cinemas infra.IRepository[Cinema]
+	screens infra.IRepository[Screen]
 }
 
 // Creates new cinema record.

@@ -35,7 +35,7 @@ type CursorResult interface {
 
 type Query map[string]any
 
-type Repository[T any] interface {
+type IRepository[T any] interface {
 	Insert(data interface{}) (*InsertResult, error)
 	InsertMany(data []interface{}) (*InsertResult, error)
 	Count(query Query) (int64, error)
