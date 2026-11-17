@@ -8,13 +8,18 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/kindlewit/go-festility/src/constants"
-	"github.com/kindlewit/go-festility/utils"
+	infra "github.com/kindlewit/go-festility/src/infrastructure"
+	"github.com/kindlewit/go-festility/src/utils"
 )
+
+var service IService = ScheduleSlotService{
+	schedules: infra.MongoRepositoryFactory[Schedule](constants.TableSchedule),
+	slots:     infra.MongoRepositoryFactory[Slot](constants.TableSlot),
+}
 
 // Handles request to create a schedule for an existing fest.
 func HandleCreateSchedule(c *gin.Context) {
 	var err error
-	var success bool
 
 	festId := c.Param("id")
 
@@ -25,34 +30,11 @@ func HandleCreateSchedule(c *gin.Context) {
 		return
 	}
 
-	// Generate new schedule ID
-	newScheduleId := utils.GenerateRandomHash(constants.ScheduleIdHashLength) // Generate new schedule ID
-
-	// Ensure new ID is not present in db
-	for (constants.ScheduleIdHashLength != 0 && len(newScheduleId) == 0) || (IsUniqueScheduleId(newScheduleId)) {
-		// while(new ID is not unique or is empty)'
-		newScheduleId = utils.GenerateRandomHash(constants.ScheduleIdHashLength)
-	}
-
-	// Store schedule
-	newSchedule := Schedule{
-		Id:     newScheduleId,
-		Fest:   festId,
-		Custom: false, // by default
-	}
-	success, err = CreateSchedule(newSchedule)
-	// TODO: handle this err
-	if !success {
+	newScheduleId, err := service.CreateScheduleAggregate(festId, body)
+	if newScheduleId == "" || err != nil {
 		constants.HandleError(c, err)
 		return
 	}
-
-	// Store slots into db under generated schedule ID
-	for i := 0; i < len(body); i++ {
-		// TODO: check slot id
-		body[i].ScheduleId = newScheduleId
-	}
-	CreateSlots(body)
 
 	// Return success with newly generated schedule ID
 	c.JSON(http.StatusCreated, gin.H{
@@ -64,34 +46,17 @@ func HandleCreateSchedule(c *gin.Context) {
 // Handles request to fetch one schedule by schedule id.
 func HandleGetSchedule(c *gin.Context) {
 	var err error
-	var schedule Schedule
-	var resp ScheduleApiRespWithSlots
-	var slots []Slot
+	var resp ScheduleWithSlotsApiDto
 
 	festId := c.Param("id")
 	scheduleId := c.Param("sid")
 	page, _ := strconv.Atoi(c.DefaultQuery("page", "1")) // Pagination
+	limit, skip := utils.GetPaginationOptionsFromPage(page, constants.SlotPageLimit)
 
-	limit := int64(constants.SlotPageLimit)
-	skip := int64(page*constants.SlotPageLimit - constants.SlotPageLimit)
-
-	schedule, err = GetSchedule(festId, scheduleId)
+	resp, err = service.GetScheduleAggregate(festId, scheduleId, limit, skip)
 	if err != nil {
 		constants.HandleError(c, err)
 		return
-	}
-
-	slots, err = GetScheduleSlots(scheduleId, limit, skip)
-	if err != nil {
-		constants.HandleError(c, err)
-		return
-	}
-
-	resp = ScheduleApiRespWithSlots{
-		Id:     schedule.Id,
-		Fest:   schedule.Fest,
-		Custom: schedule.Custom,
-		Slots:  slots,
 	}
 
 	if page > 1 {
@@ -106,33 +71,23 @@ func HandleGetSchedule(c *gin.Context) {
 // Handles request to fetch default schedule for a particular date.
 func HandleGetDailySchedule(c *gin.Context) {
 	var err error
-	var scheduleId string
 	var resp []Slot
 
 	festId := c.Param("id")
 	date := c.DefaultQuery("date", time.Now().Format(constants.DateInputFormat)) // Format: YYYY-MM-DD
 
+	// TODO: make festival time-zone aware
 	startOfDay, _ := time.Parse(time.RFC3339, date+"T00:00:00+05:30") // 00:00:00 IST in ISO
 	endOfDay, _ := time.Parse(time.RFC3339, date+"T23:59:59+05:30")   // 23:59:59 IST in ISO
 	startOfDayAsUnix := int(startOfDay.Unix())
 	endOfDayAsUnix := int(endOfDay.Unix())
 
-	scheduleId, err = GetDefaultScheduleId(festId)
+	resp, err = service.GetDefaultSchedule(festId, startOfDayAsUnix, endOfDayAsUnix)
 	if err != nil {
 		constants.HandleError(c, err)
 		return
 	}
 
-	if scheduleId == "" {
-		c.String(http.StatusNotFound, "No schedule available for this fest yet.")
-		return
-	}
-
-	resp, err = GetScheduleSlotsByTime(scheduleId, startOfDayAsUnix, endOfDayAsUnix)
-	if err != nil {
-		constants.HandleError(c, err)
-		return
-	}
 	c.JSON(http.StatusOK, resp)
 	return
 }

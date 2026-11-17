@@ -1,153 +1,151 @@
 package schedule
 
 import (
-	"fmt"
-
 	"github.com/kindlewit/go-festility/src/constants"
-	database "github.com/kindlewit/go-festility/src/db"
-	"go.mongodb.org/mongo-driver/bson"
-	"go.mongodb.org/mongo-driver/mongo/options"
+	infra "github.com/kindlewit/go-festility/src/infrastructure"
+	"github.com/kindlewit/go-festility/src/utils"
 )
 
-var db = database.Database{}
-
-// Creates new schedule.
-func CreateSchedule(data Schedule) (bool, error) {
-	// data.Id is already checked to be unique in handler
-	success, err := db.Insert(constants.TableSchedule, data)
-	defer db.Disconnect()
-	return success.InsertedID != nil, constants.DetermineInternalErrMsg(err)
+type IService interface {
+	CreateScheduleAggregate(festId string, slots []Slot) (scheduleId string, err error)
+	GetScheduleAggregate(festId string, scheduleId string, optionals ...int64) (aggregate ScheduleWithSlotsApiDto, err error)
+	GetDefaultSchedule(festId string, from int, to int) (slots []Slot, err error)
+	GetScheduleSlots(scheduleId string, optionals ...int64) (docs []Slot, err error)
+	GetScheduleScreenList(scheduleId string, optionals ...int64) (docs []string, err error)
 }
 
-// Fetches the schedule by fest id & schedule id.
-func GetSchedule(festId string, scheduleId string) (doc Schedule, err error) {
-	query := bson.M{"id": scheduleId, "fest_id": festId}
-	data, err := db.Retrieve(constants.TableSchedule, query)
-	defer db.Disconnect()
+type ScheduleSlotService struct {
+	schedules infra.IRepository[Schedule]
+	slots     infra.IRepository[Slot]
+}
+
+// Create a new schedule with its slots.
+func (service ScheduleSlotService) CreateScheduleAggregate(festId string, slotData []Slot) (scheduleId string, err error) {
+	// 1. Generate new schedule ID
+	scheduleId = utils.GenerateRandomHash(constants.ScheduleIdHashLength) // Generate new schedule ID
+
+	// 2. Ensure unique ID
+	for (constants.ScheduleIdHashLength != 0 && len(scheduleId) == 0) || (isUniqueScheduleId(scheduleId)) {
+		scheduleId = utils.GenerateRandomHash(constants.ScheduleIdHashLength)
+	}
+
+	// 3. Store schedule
+	schedule := Schedule{
+		Id:     scheduleId,
+		Fest:   festId,
+		Custom: false, // by default
+	}
+	success, err := service.schedules.Insert(schedule)
+	if err != nil || success.ID == nil {
+		return "", err
+	}
+
+	// 4. Store slots
+	slots := make([]interface{}, len(slotData))
+	for i := 0; i < len(slotData); i++ {
+		// TODO: check slot id
+		slotData[i].ScheduleId = scheduleId
+		slots[i] = slotData[i]
+	}
+
+	result, err := service.slots.InsertMany(slots)
+	if err != nil || result.IDs == nil {
+		return "", err
+	}
+	return scheduleId, constants.DetermineInternalErrMsg(err)
+}
+
+// Fetches schedule, with slots, by fest id & schedule id.
+func (service ScheduleSlotService) GetScheduleAggregate(festId string, scheduleId string, optionals ...int64) (aggregate ScheduleWithSlotsApiDto, err error) {
+	scheduleQuery := infra.Query{"id": scheduleId, "fest_id": festId}
+	slotQuery := infra.Query{"schedule_id": scheduleId}
+	opts := utils.BuildPaginationOptions(optionals...)
+
+	scheduleData, err := service.schedules.Retrieve(scheduleQuery)
 	if err != nil {
-		return doc, constants.DetermineInternalErrMsg(err)
+		return aggregate, constants.DetermineInternalErrMsg(err)
 	}
 
-	err = bson.Unmarshal(data, &doc)
-	return doc, constants.DetermineInternalErrMsg(err)
-}
-
-// Fetches the default schedule ID for a festival.
-func GetDefaultScheduleId(festId string) (string, error) {
-	var doc Schedule
-
-	query := bson.M{"fest_id": festId, "custom": false} // Default schedule will have Custom=false
-	data, err := db.Retrieve(constants.TableSchedule, query)
-	defer db.Disconnect()
+	cursor, err := service.slots.RetrieveMany(slotQuery, opts)
 	if err != nil {
-		return "", constants.DetermineInternalErrMsg(err)
+		return aggregate, constants.DetermineInternalErrMsg(err)
 	}
+	slotData, err := iterateSlots(cursor)
 
-	err = bson.Unmarshal(data, &doc)
-	return doc.Id, constants.DetermineInternalErrMsg(err)
-}
-
-func IsUniqueScheduleId(id string) bool {
-	query := bson.M{"id": id}
-
-	count, err := db.Count(constants.TableSchedule, query)
+	count, err := service.slots.Count(slotQuery)
 	if err != nil {
-		fmt.Println(err)
-		return false
+		return aggregate, constants.DetermineInternalErrMsg(err)
 	}
-	return count < 1
+
+	aggregate = ScheduleWithSlotsApiDto{
+		Id:              scheduleData.Id,
+		Fest:            scheduleData.Fest,
+		Custom:          scheduleData.Custom,
+		Slots:           slotData,
+		TotalNumOfSlots: count,
+	}
+
+	return aggregate, constants.DetermineInternalErrMsg(err)
 }
 
-// Creates new slot records & returns success.
-func CreateSlots(slots []Slot) (bool, error) {
-	// TODO: data should be sanitized
-	data := make([]interface{}, len(slots))
-	for i, s := range slots {
-		data[i] = s
+// Fetches the default schedule for a fest by given date range.
+// Note: from is inclusive, to is exclusive
+func (service ScheduleSlotService) GetDefaultSchedule(festId string, from int, to int) (slots []Slot, err error) {
+	// 1. Get default schedule ID for fest
+	defScheduleQuery := infra.Query{"fest_id": festId, "custom": false} // Default schedule will have Custom=false
+
+	defaultSchedule, err := service.schedules.Retrieve(defScheduleQuery)
+	if err != nil {
+		return slots, constants.DetermineInternalErrMsg(err)
+	}
+	if defaultSchedule == nil || defaultSchedule.Id == "" {
+		return slots, constants.ErrNoDefaultSchedule
 	}
 
-	result, err := db.InsertMany(constants.TableSlot, data)
-	defer db.Disconnect()
-	return result.InsertedIDs != nil, constants.DetermineInternalErrMsg(err)
+	// 2. Fetch slots for the default schedule ID
+	query := infra.Query{
+		"schedule_id": defaultSchedule.Id,
+		"start_time": infra.Query{ // Show start between given params
+			"$gte": from,
+			"$lt":  to,
+		},
+	}
+	opts := generateOmissionOptions(false)
+
+	cursor, err := service.slots.RetrieveMany(query, opts)
+	if err != nil {
+		return slots, constants.DetermineInternalErrMsg(err)
+	}
+
+	slots, err = iterateSlots(cursor)
+	return slots, constants.DetermineInternalErrMsg(err)
 }
 
 // Fetches all slots for a given schedule id.
 // optionals: [limit, skip]
-func GetScheduleSlots(scheduleId string, optionals ...int64) (docs []Slot, err error) {
-	var limit int64 = int64(constants.SlotPageLimit)
-	var skip int64 = int64(0)
+func (service ScheduleSlotService) GetScheduleSlots(scheduleId string, optionals ...int64) (docs []Slot, err error) {
+	query := infra.Query{"schedule_id": scheduleId}
+	opts := utils.BuildPaginationOptions(optionals...)
 
-	if len(optionals) == 1 {
-		limit = optionals[0]
-	} else if len(optionals) == 2 {
-		limit = optionals[0]
-		skip = optionals[1]
-	}
-
-	query := bson.M{"schedule_id": scheduleId}
-	opts := options.Find().SetLimit(limit).SetSkip(skip)
-
-	cursor, err := db.RetrieveMany(constants.TableScreen, query, opts)
-	defer db.Disconnect()
-
+	cursor, err := service.slots.RetrieveMany(query, opts)
 	if err != nil {
 		return docs, constants.DetermineInternalErrMsg(err)
 	}
 
-	docs, err = _getSlotsFromCursor(cursor)
+	docs, err = iterateSlots(cursor)
 	return docs, constants.DetermineInternalErrMsg(err)
 }
 
 // Fetches screen ID list of slots for a given schedule id.
-func GetScheduleScreenList(scheduleId string, optionals ...int64) (docs []string, err error) {
-	query := bson.M{"schedule_id": scheduleId}
-	// Omission options (keys to include/omit)
-	opts := options.Find().SetProjection(bson.M{
-		"duration":       0,
-		"start":          0,
-		"title":          0,
-		"synopsis":       0,
-		"directors":      0,
-		"original_title": 0,
-		"year":           0,
-		"genres":         0,
-		"languages":      0,
-		"countries":      0,
-	})
+func (service ScheduleSlotService) GetScheduleScreenList(scheduleId string, optionals ...int64) (docs []string, err error) {
+	query := infra.Query{"schedule_id": scheduleId}
+	opts := generateOmissionOptions(true)
 
-	cursor, err := db.RetrieveMany("slot", query, opts)
-	defer db.Disconnect()
-
+	cursor, err := service.slots.RetrieveMany(query, opts)
 	if err != nil {
 		return docs, constants.DetermineInternalErrMsg(err)
 	}
 
-	docs, err = _getScreenIdFromCursor(cursor)
-	return docs, constants.DetermineInternalErrMsg(err)
-}
-
-// Fetches all slots between given from and to time.
-func GetScheduleSlotsByTime(scheduleId string, from int, to int) (docs []Slot, err error) {
-	query := bson.M{
-		"schedule_id": scheduleId,
-		"start_time":  bson.M{"$gte": from, "$lt": to}, // Show start between given params
-	}
-	// Omission options (keys to include/omit)
-	opts := options.Find().SetProjection(bson.M{
-		"directors":      0,
-		"original_title": 0,
-		"genres":         0,
-		"languages":      0,
-		"countries":      0,
-	})
-
-	cursor, err := db.RetrieveMany("slot", query, opts)
-	defer db.Disconnect()
-
-	if err != nil {
-		return docs, constants.DetermineInternalErrMsg(err)
-	}
-
-	docs, err = _getSlotsFromCursor(cursor)
+	docs, err = extractScreenIds(cursor)
 	return docs, constants.DetermineInternalErrMsg(err)
 }

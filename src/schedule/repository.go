@@ -5,10 +5,14 @@ import (
 	"fmt"
 
 	"github.com/kindlewit/go-festility/src/constants"
-	"go.mongodb.org/mongo-driver/mongo"
+	infra "github.com/kindlewit/go-festility/src/infrastructure"
+	"go.mongodb.org/mongo-driver/mongo/options"
 )
 
-func _getSlotsFromCursor(cursor *mongo.Cursor) (docs []Slot, err error) {
+var scheduleRepo = infra.MongoRepositoryFactory[Schedule](constants.TableSchedule)
+var slotRepo = infra.MongoRepositoryFactory[Slot](constants.TableSlot)
+
+func iterateSlots(cursor infra.CursorResult) (docs []Slot, err error) {
 	// Create temp context for cursor close
 	ctx, cancel := context.WithTimeout(context.Background(), constants.CursorTimeout)
 	defer cancel()
@@ -66,7 +70,46 @@ func _getSlotsFromCursor(cursor *mongo.Cursor) (docs []Slot, err error) {
 	return docs, err
 }
 
-func _getScreenIdFromCursor(cursor *mongo.Cursor) (docs []string, err error) {
+func isUniqueScheduleId(id string) bool {
+	query := infra.Query{"id": id}
+
+	count, err := scheduleRepo.Count(query)
+	if err != nil {
+		fmt.Println(err)
+		return false
+	}
+	return count < 1
+}
+
+// Omission options (keys to include/omit)
+func generateOmissionOptions(isExtended bool) *options.FindOptions {
+	var projection interface{} = infra.Query{
+		"directors":      0,
+		"original_title": 0,
+		"genres":         0,
+		"languages":      0,
+		"countries":      0,
+	}
+
+	if isExtended {
+		projection = infra.Query{
+			"duration":       0,
+			"start":          0,
+			"title":          0,
+			"synopsis":       0,
+			"directors":      0,
+			"original_title": 0,
+			"year":           0,
+			"genres":         0,
+			"languages":      0,
+			"countries":      0,
+		}
+	}
+
+	return options.Find().SetProjection(projection)
+}
+
+func extractScreenIds(cursor infra.CursorResult) (docs []string, err error) {
 	// Create temp context for cursor close
 	ctx, cancel := context.WithTimeout(context.Background(), constants.CursorTimeout)
 	defer cancel()
