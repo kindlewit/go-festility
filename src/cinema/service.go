@@ -62,7 +62,7 @@ func (service CinemaScreenService) GetCinemasByIds(cinemaIds []string) (docs []C
 func (service CinemaScreenService) CreateCinemaScreens(screens []Screen) (success bool, err error) {
 
 	if !(verifyScreensAreAtSameCinema(screens)) {
-		return false, constants.DetermineInternalErrMsg(constants.ErrCriticalVal)
+		return false, constants.ErrIncorrectInput
 	}
 
 	data := make([]interface{}, len(screens))

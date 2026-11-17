@@ -69,7 +69,13 @@ func iterateScreens(cursor infra.CursorResult) (docs []Screen, err error) {
 
 func verifyScreensAreAtSameCinema(screens []Screen) bool {
 	var cinemaId = ""
+	if screens == nil || len(screens) == 0 {
+		return false
+	}
 	for _, s := range screens {
+		if s.CinemaId == "" {
+			return false
+		}
 		if cinemaId != "" && s.CinemaId != cinemaId {
 			return false
 		}

@@ -23,6 +23,7 @@ var (
 	MsgConversion        string = "Faced an error while converting internal data. Please try again."
 	MsgUnauthorized      string = "Unauthorized to commit this action."
 	MsgMissingApiKey     string = "Key for external API is missing."
+	MsgIncorrectInput    string = "Receiving incorrect input data."
 	MsgCriticalVal       string = "Attempt to update a critical value in the DB."
 )
 
@@ -39,6 +40,7 @@ var (
 	ErrConversion        error = errors.New(MsgConversion)
 	ErrUnauthorized      error = errors.New(MsgUnauthorized)
 	ErrMissingApiKey     error = errors.New(MsgMissingApiKey)
+	ErrIncorrectInput    error = errors.New(MsgIncorrectInput)
 	ErrCriticalVal       error = errors.New(MsgCriticalVal)
 )
 
