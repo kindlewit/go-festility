@@ -9,6 +9,11 @@ import (
 	"github.com/kindlewit/go-festility/src/constants"
 )
 
+var service = CinemaScreenService{
+	cinemas: cinemaRepo,
+	screens: screenRepo,
+}
+
 // Handles request to create a cinema.
 func HandleCreateCinema(c *gin.Context) {
 	var body Cinema
@@ -23,7 +28,7 @@ func HandleCreateCinema(c *gin.Context) {
 	// Add Cinema ID
 	body.Id = fmt.Sprintf("%d", rand.Intn(1000)) // Random id b/w 0 - 1000
 
-	success, err = CreateCinema(body)
+	success, err = service.CreateCinema(body)
 	if err != nil {
 		constants.HandleError(c, err)
 		return
@@ -49,7 +54,7 @@ func HandleGetCinema(c *gin.Context) {
 		return
 	}
 
-	doc, err = GetCinema(cinemaId)
+	doc, err = service.GetCinema(cinemaId)
 	if err != nil {
 		constants.HandleError(c, err)
 		return
@@ -60,7 +65,7 @@ func HandleGetCinema(c *gin.Context) {
 }
 
 // Handles request to insert screens to a cinema.
-func HandleAddCinemaScreens(c *gin.Context) {
+func HandleCreateCinemaScreens(c *gin.Context) {
 	var body []Screen
 	var success bool
 	var err error
@@ -84,7 +89,7 @@ func HandleAddCinemaScreens(c *gin.Context) {
 		body[i].Id = fmt.Sprintf("%d", rand.Intn(1000)) // Random id b/w 0 - 1000
 	}
 
-	success, err = CreateCinemaScreens(body)
+	success, err = service.CreateCinemaScreens(body)
 	if err != nil {
 		constants.HandleError(c, err)
 		return
@@ -112,7 +117,7 @@ func HandleGetCinemaScreens(c *gin.Context) {
 		return
 	}
 
-	resp, err = GetCinemaScreens(cinemaId)
+	resp, err = service.GetCinemaScreens(cinemaId)
 	if err != nil {
 		constants.HandleError(c, err)
 		return

@@ -26,6 +26,6 @@ func SetupRouter(router *gin.Engine) {
 
 	router.POST("/cinema", cinema.HandleCreateCinema)
 	router.GET("/cinema/:id", cinema.HandleGetCinema)
-	router.POST("/cinema/:id/screen", cinema.HandleAddCinemaScreens)
+	router.POST("/cinema/:id/screen", cinema.HandleCreateCinemaScreens)
 	router.GET("/cinema/:id/screen", cinema.HandleGetCinemaScreens)
 }
