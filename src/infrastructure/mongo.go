@@ -6,7 +6,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/kindlewit/go-festility/constants"
+	"github.com/kindlewit/go-festility/src/constants"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/mongo"
 	"go.mongodb.org/mongo-driver/mongo/options"
