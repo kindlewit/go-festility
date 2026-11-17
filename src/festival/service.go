@@ -5,6 +5,12 @@ import (
 	infra "github.com/kindlewit/go-festility/src/infrastructure"
 )
 
+type IService interface {
+	CreateFestival(data Fest) (bool, error)
+	GetFestival(festID string) (Fest, error)
+	GetManyFestivals(optionals ...int64) ([]Fest, error)
+}
+
 type FestivalService struct {
 	repo infra.IRepository[Fest]
 }

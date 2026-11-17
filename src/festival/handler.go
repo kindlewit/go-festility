@@ -8,7 +8,7 @@ import (
 	"github.com/kindlewit/go-festility/src/constants"
 )
 
-var service = FestivalService{
+var service IService = FestivalService{
 	repo: repo,
 }
 
