@@ -19,3 +19,8 @@ const (
 	SlotTypeInterview = "interview"
 	SlotTypeOther     = "other"
 )
+
+// Incoming data
+const (
+	JobTypeDirector = "Director"
+)
