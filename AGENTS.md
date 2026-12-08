@@ -89,7 +89,7 @@ main.go           # Entry point to start the application
 - **`src/api/`** — contains only the Gin router setup and middleware (auth, logging, CORS, etc.). No business logic here.
 - **`src/<domain>/`** — each domain (e.g. `cinema`, `festival`, `movie`, `schedule`) gets its own folder under `src/`. The four standard files are:
   - `handler.go` — binds HTTP routes to service calls; handles request parsing and response formatting.
-  - `service.go` — implements business rules; calls the repository.
+  - `service.go` — defines the domain service interface (for example, `IService`), implements business rules, and calls the repository.
   - `repository.go` — all direct database interactions (MongoDB queries).
   - `models.go` — struct definitions and any domain-specific types.
 - **`src/constants/`** — shared, cross-domain constants (`*.go`). Domain-specific constants belong inside the domain folder.
@@ -107,7 +107,7 @@ This project follows a **Test-Driven Development (TDD)** approach aligned with t
 |------------------|---------------------|-------------------------------------------|
 | `repository.go`  | `FakeDatabase`      | Correct queries & data mapping            |
 | `service.go`     | `FakeRepository`    | Business rules, error handling            |
-| `handler.go`     | `FakeService`       | HTTP status codes, request/response shape |
+| `handler.go`     | Domain-specific service fake (for example, `FakeCinemaService`) | HTTP status codes, request/response shape |
 
 ### Test folder structure
 
@@ -117,13 +117,13 @@ Tests for `src/` code live **inside each domain folder**, co-located with the pr
 src/
   <domain>/
     handler.go
-    handler_test.go       # tests handlers using FakeService
+    handler_test.go       # tests handlers using a domain-specific service fake
     service.go
     service_test.go       # tests services using FakeRepository
     repository.go
     repository_test.go    # tests repositories using FakeDatabase
     models.go
-    fakes_test.go         # FakeService, FakeRepository, FakeDatabase definitions
+    fakes_test.go         # domain-specific service fake, FakeRepository, FakeDatabase definitions
                           # (unexported, only available within the domain's test files)
 ```
 
@@ -144,13 +144,20 @@ src/cinema/
 ### Fake conventions
 
 - All fakes are defined in `fakes_test.go` within the domain package.
+- Give test fakes definitive, domain-specific names, such as `FakeCinemaService` or `FakeFestivalService`, rather than `FakeService`.
 - Fakes implement the same interface as the real component they replace.
 - This requires each layer to depend on an **interface**, not a concrete type:
   - `repository.go` accepts a `DatabaseClient` interface (satisfied by `src/db.Database` in production, `FakeDatabase` in tests).
   - `service.go` accepts a `Repository` interface (satisfied by the real repository in production, `FakeRepository` in tests).
-  - `handler.go` accepts a `Service` interface (satisfied by the real service in production, `FakeService` in tests).
+  - `handler.go` accepts the domain service interface defined in `service.go` (for example, `IService`; satisfied by the real service in production and `FakeCinemaService` in cinema tests).
 - Fakes record calls and return pre-configured responses — no real MongoDB or HTTP calls in unit tests.
-- Handler tests use `net/http/httptest` to fire requests against a `gin.Engine` wired with the `FakeService`.
+- Handler tests use `net/http/httptest` to fire requests against a `gin.Engine` wired with the domain-specific service fake.
+
+### Handler test conventions
+
+- Name each top-level handler test after the handler function, such as `TestHandleCreateFest`, `TestHandleGetFest`, or `TestHandleCreateCinema`. Use subtests for that handler's individual scenarios instead of grouping multiple handlers under one test name. Follow `src/festival/handler_test.go` as the reference.
+- Write and order the breaking cases first: invalid or missing input, boundary and edge cases, and service failures or inconsistent results where applicable. Put successful requests after those cases.
+- For each case, verify the HTTP status and response body, along with the fake service calls or lack of calls when relevant.
 
 ### Running tests
 
