@@ -5,7 +5,8 @@
     "mongodb",
     "go-festility",
     "upsert",
-    "upserted"
+    "upserted",
+    "testutil"
   ],
   "ignoreWords": [
     "mongosh",
