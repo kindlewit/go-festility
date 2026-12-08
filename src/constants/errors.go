@@ -9,6 +9,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
+// Error messages
 var (
 	MsgDuplicateRecord   string = "Request to create duplicate record. Please check the record id."
 	MsgNoSuchRecord      string = "No such record exists. Please check the record id."
@@ -27,6 +28,7 @@ var (
 	MsgCriticalVal       string = "Attempt to update a critical value in the DB."
 )
 
+// System errors
 var (
 	ErrDuplicateRecord   error = errors.New(MsgDuplicateRecord)
 	ErrNoSuchRecord      error = errors.New(MsgNoSuchRecord)
