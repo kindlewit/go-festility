@@ -25,8 +25,19 @@ func (service ScheduleSlotService) CreateScheduleAggregate(festId string, slotDa
 	scheduleId = utils.GenerateRandomHash(constants.ScheduleIdHashLength) // Generate new schedule ID
 
 	// 2. Ensure unique ID
-	for (constants.ScheduleIdHashLength != 0 && len(scheduleId) == 0) || (isUniqueScheduleId(scheduleId)) {
+	for {
+		count, cntErr := service.schedules.Count(infra.Query{"id": scheduleId})
+		if cntErr != nil {
+			return "", constants.DetermineInternalErrMsg(cntErr)
+		}
+		if count == 0 {
+			break
+		}
 		scheduleId = utils.GenerateRandomHash(constants.ScheduleIdHashLength)
+	}
+
+	if scheduleId == "" {
+		return "", constants.ErrConversion
 	}
 
 	// 3. Store schedule
@@ -36,8 +47,11 @@ func (service ScheduleSlotService) CreateScheduleAggregate(festId string, slotDa
 		Custom: false, // by default
 	}
 	success, err := service.schedules.Insert(schedule)
-	if err != nil || success.ID == nil {
-		return "", err
+	if err != nil {
+		return "", constants.DetermineInternalErrMsg(err)
+	}
+	if success == nil || success.ID == nil {
+		return "", constants.ErrMongo
 	}
 
 	// 4. Store slots
@@ -49,8 +63,11 @@ func (service ScheduleSlotService) CreateScheduleAggregate(festId string, slotDa
 	}
 
 	result, err := service.slots.InsertMany(slots)
-	if err != nil || result.IDs == nil {
-		return "", err
+	if err != nil {
+		return "", constants.DetermineInternalErrMsg(err)
+	}
+	if result == nil || result.IDs == nil {
+		return "", constants.ErrMongo
 	}
 	return scheduleId, constants.DetermineInternalErrMsg(err)
 }
@@ -65,12 +82,18 @@ func (service ScheduleSlotService) GetScheduleAggregate(festId string, scheduleI
 	if err != nil {
 		return aggregate, constants.DetermineInternalErrMsg(err)
 	}
+	if scheduleData == nil {
+		return aggregate, constants.ErrNoSuchRecord
+	}
 
 	cursor, err := service.slots.RetrieveMany(slotQuery, opts)
 	if err != nil {
 		return aggregate, constants.DetermineInternalErrMsg(err)
 	}
 	slotData, err := iterateSlots(cursor)
+	if err != nil {
+		return aggregate, constants.DetermineInternalErrMsg(err)
+	}
 
 	count, err := service.slots.Count(slotQuery)
 	if err != nil {

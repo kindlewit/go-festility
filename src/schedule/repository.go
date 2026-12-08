@@ -9,9 +9,6 @@ import (
 	"go.mongodb.org/mongo-driver/mongo/options"
 )
 
-var scheduleRepo = infra.MongoRepositoryFactory[Schedule](constants.TableSchedule)
-var slotRepo = infra.MongoRepositoryFactory[Slot](constants.TableSlot)
-
 func iterateSlots(cursor infra.CursorResult) (docs []Slot, err error) {
 	// Create temp context for cursor close
 	ctx, cancel := context.WithTimeout(context.Background(), constants.CursorTimeout)
@@ -68,17 +65,6 @@ func iterateSlots(cursor infra.CursorResult) (docs []Slot, err error) {
 		fmt.Println(err.Error())
 	}
 	return docs, err
-}
-
-func isUniqueScheduleId(id string) bool {
-	query := infra.Query{"id": id}
-
-	count, err := scheduleRepo.Count(query)
-	if err != nil {
-		fmt.Println(err)
-		return false
-	}
-	return count < 1
 }
 
 // Omission options (keys to include/omit)
