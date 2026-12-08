@@ -2,7 +2,6 @@ package movie
 
 import (
 	"fmt"
-	"io"
 	"net/http"
 	"os"
 	"regexp"
@@ -26,39 +25,6 @@ func bindAuthToRequest(request *http.Request) (bool, error) {
 	return true, nil
 }
 
-// Perform a HTTP request call to client and parse incoming response body.
-func makeHttpRequest(url string, method string) (data []byte, err error) {
-	request, err := http.NewRequest(method, url, nil)
-	if err != nil {
-		return data, constants.ErrApiFetch
-	}
-	success, err := bindAuthToRequest(request)
-	if !success {
-		return data, err
-	}
-
-	response, err := http.DefaultClient.Do(request)
-	if err != nil {
-		return data, constants.ErrApiFetch
-	}
-
-	defer response.Body.Close()
-	if response.StatusCode == 404 {
-		return data, constants.ErrNoSuchRecord
-	}
-	if response.StatusCode != 200 {
-		return data, constants.ErrApiFetch
-	}
-
-	body, err := io.ReadAll(response.Body)
-	if err != nil {
-		fmt.Println(err.Error())
-		return data, constants.ErrApiParse
-	}
-
-	return body, err
-}
-
 // Converts a client movie record into the Movie model.
 func parseClientRecordToMovie(record ClientMovie) Movie {
 	movie := Movie{
@@ -70,7 +36,7 @@ func parseClientRecordToMovie(record ClientMovie) Movie {
 		Tagline:       record.Tagline,
 		Duration:      record.Runtime,
 		Imdb:          record.Imdb,
-		Poster:        fmt.Sprintf("%s/%s", POSTER_URL, record.Poster),
+		Poster:        fmt.Sprintf("%s/%s", POSTER_URL, strings.TrimPrefix(record.Poster, "/")),
 	}
 
 	// Include Genres

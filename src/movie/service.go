@@ -16,7 +16,9 @@ type IService interface {
 	SearchMovie(string) (Movie, error)
 }
 
-type MovieService struct{}
+type MovieService struct {
+	gateway IHttpMovieGateway
+}
 
 // Fetches movie details from TMDB API.
 func (s MovieService) GetMovie(movieId string) (movie Movie, err error) {
@@ -26,7 +28,7 @@ func (s MovieService) GetMovie(movieId string) (movie Movie, err error) {
 	// Read https://developers.themoviedb.org/3/movies/get-movie-details for details.
 	url := fmt.Sprintf("%s/movie/%s", BASE_URL, movieId)
 
-	bytes, err := makeHttpRequest(url, http.MethodGet)
+	bytes, err := s.gateway.Request(url, http.MethodGet)
 	if err != nil {
 		return movie, err
 	}
@@ -52,7 +54,7 @@ func (s MovieService) GetDirector(movieId string) (data []string, err error) {
 	// Read https://developers.themoviedb.org/3/movies/get-movie-credits
 	url := fmt.Sprintf("%s/movie/%s/credits", BASE_URL, movieId)
 
-	bytes, err := makeHttpRequest(url, http.MethodGet)
+	bytes, err := s.gateway.Request(url, http.MethodGet)
 	if err != nil {
 		return data, err
 	}
@@ -80,7 +82,7 @@ func (s MovieService) SearchMovie(term string) (movie Movie, err error) {
 	// Read https://developer.themoviedb.org/reference/search-movie
 	url := fmt.Sprintf("%s/search/movie?query=%s", BASE_URL, term)
 
-	bytes, err := makeHttpRequest(url, http.MethodGet)
+	bytes, err := s.gateway.Request(url, http.MethodGet)
 	if err != nil {
 		return movie, err
 	}
