@@ -89,5 +89,4 @@ func HandleGetDailySchedule(c *gin.Context) {
 	}
 
 	c.JSON(http.StatusOK, resp)
-	return
 }

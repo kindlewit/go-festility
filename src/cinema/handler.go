@@ -61,7 +61,6 @@ func HandleGetCinema(c *gin.Context) {
 	}
 
 	c.JSON(http.StatusOK, doc)
-	return
 }
 
 // Handles request to insert screens to a cinema.

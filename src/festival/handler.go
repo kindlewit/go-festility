@@ -47,7 +47,6 @@ func HandleGetFest(c *gin.Context) {
 	}
 
 	c.JSON(http.StatusOK, resp)
-	return
 }
 
 func HandleGetManyFestivals(c *gin.Context) {
@@ -75,5 +74,4 @@ func HandleGetManyFestivals(c *gin.Context) {
 	}
 
 	c.JSON(http.StatusOK, resp)
-	return
 }
