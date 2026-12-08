@@ -8,6 +8,13 @@ import (
 	"go.mongodb.org/mongo-driver/mongo/options"
 )
 
+type IService interface {
+	CreateCinema(Cinema) (bool, error)
+	GetCinema(string) (Cinema, error)
+	CreateCinemaScreens([]Screen) (bool, error)
+	GetCinemaScreens(string) ([]Screen, error)
+}
+
 type CinemaScreenService struct {
 	cinemas infra.IRepository[Cinema]
 	screens infra.IRepository[Screen]

@@ -9,7 +9,7 @@ import (
 	"github.com/kindlewit/go-festility/src/constants"
 )
 
-var service = CinemaScreenService{
+var service IService = CinemaScreenService{
 	cinemas: cinemaRepo,
 	screens: screenRepo,
 }
