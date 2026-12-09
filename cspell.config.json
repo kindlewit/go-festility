@@ -12,6 +12,7 @@
     "mongosh",
     "gonic",
     "stretchr",
-    "resp"
+    "resp",
+    "tmdb"
   ]
 }
