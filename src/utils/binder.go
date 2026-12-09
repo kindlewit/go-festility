@@ -1,7 +1,5 @@
 package utils
 
-const POSTER_URL string = "https://www.themoviedb.org/t/p/w600_and_h900_bestv2"
-
 // // Helps bind movie data into slot data model.
 // func BindMovieToSlot(slot models.Slot, movie models.TMDBmovie) models.Slot {
 // 	slot.Title = movie.Title

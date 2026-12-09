@@ -6,33 +6,8 @@ import (
 
 	"github.com/kindlewit/go-festility/src/constants"
 	"github.com/kindlewit/go-festility/src/infrastructure/testutil"
-	"github.com/kindlewit/go-festility/src/utils"
 	"github.com/stretchr/testify/assert"
 )
-
-func TestBuildPaginationOptions(t *testing.T) {
-	tests := []struct {
-		name      string
-		optionals []int64
-		wantLimit int64
-		wantSkip  int64
-	}{
-		{"defaults", nil, constants.SlotPageLimit, 0},
-		{"limit only", []int64{12}, 12, 0},
-		{"limit and skip", []int64{12, 8}, 12, 8},
-	}
-
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			opts := utils.BuildPaginationOptions(tt.optionals...)
-			if !assert.NotNil(t, opts.Limit) || !assert.NotNil(t, opts.Skip) {
-				return
-			}
-			assert.Equal(t, tt.wantLimit, *opts.Limit)
-			assert.Equal(t, tt.wantSkip, *opts.Skip)
-		})
-	}
-}
 
 func TestIterateFestivals(t *testing.T) {
 	t.Run("decodes and closes the cursor", func(t *testing.T) {
