@@ -19,6 +19,7 @@ func TestSetupRouter(t *testing.T) {
 	}
 
 	assert.ElementsMatch(t, [][2]string{
+		{"GET", "/"},
 		{"GET", "/movie/:id"},
 		{"POST", "/fest"},
 		{"GET", "/fest"},
@@ -33,6 +34,7 @@ func TestSetupRouter(t *testing.T) {
 	}, routes)
 
 	expectedHandlers := map[[2]string]string{
+		{"GET", "/"}:                       "HandleIndex",
 		{"GET", "/movie/:id"}:              ".HandleGetMovie",
 		{"POST", "/fest"}:                  ".HandleCreateFest",
 		{"GET", "/fest"}:                   ".HandleGetManyFestivals",
