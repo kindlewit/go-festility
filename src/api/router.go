@@ -10,7 +10,7 @@ import (
 
 // Helps bind the API path routes to the appropriate handlers.
 func SetupRouter(router *gin.Engine) {
-	// router.GET("/", handlers.HandleIndex)
+	router.GET("/", HandleIndex)
 
 	router.GET("/movie/:id", movie.HandleGetMovie)
 
