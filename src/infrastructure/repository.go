@@ -34,6 +34,10 @@ type CursorResult interface {
 }
 
 type Query map[string]any
+type IndexKeyMap struct {
+	Keys    interface{}
+	Options interface{}
+}
 
 type IRepository[T any] interface {
 	Insert(data interface{}) (*InsertResult, error)
@@ -43,4 +47,5 @@ type IRepository[T any] interface {
 	RetrieveMany(query Query, opts interface{}) (CursorResult, error)
 	Replace(query Query, replacement interface{}) (*UpdateResult, error)
 	DeleteOne(query Query) (*DeleteResult, error)
+	CreateIndices(indices []IndexKeyMap) error
 }

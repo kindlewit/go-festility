@@ -15,6 +15,7 @@ var (
 	MsgNoSuchRecord      string = "No such record exists. Please check the record id."
 	MsgConnectionFailure string = "Failed to connect to database. Please try again later."
 	MsgDatabaseFailure   string = "Faced a database error. Please try again later."
+	MsgMigrationFailure  string = "Faced an error during migrations. Please verify."
 	MsgDataParse         string = "Faced an error while parsing internal data. Please try again."
 	MsgEmptyData         string = "Data being requested does not exist."
 	MsgNoSchedule        string = "No schedule available for this fest yet."
@@ -119,4 +120,13 @@ func HandleError(c *gin.Context, err error) {
 			c.String(http.StatusInternalServerError, "Unable to process request. Please try again.")
 		}
 	}
+}
+
+func MigrationError(opts []string) error {
+	return fmt.Errorf(
+		"%s: %s %s",
+		MsgMigrationFailure,
+		opts[0],
+		opts[1],
+	)
 }

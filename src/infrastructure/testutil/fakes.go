@@ -38,6 +38,7 @@ type FakeRepository[T any] struct {
 	ReplaceQueries      []infra.Query
 	ReplaceValues       []interface{}
 	DeleteQueries       []infra.Query
+	IndexQueries        [][]infra.IndexKeyMap
 }
 
 func (f *FakeRepository[T]) Insert(data interface{}) (*infra.InsertResult, error) {
@@ -75,6 +76,11 @@ func (f *FakeRepository[T]) Replace(query infra.Query, replacement interface{}) 
 func (f *FakeRepository[T]) DeleteOne(query infra.Query) (*infra.DeleteResult, error) {
 	f.DeleteQueries = append(f.DeleteQueries, query)
 	return f.DeleteResult, f.DeleteErr
+}
+
+func (f *FakeRepository[T]) CreateIndices(indices []infra.IndexKeyMap) error {
+	f.IndexQueries = append(f.IndexQueries, indices)
+	return nil
 }
 
 var _ infra.IRepository[any] = (*FakeRepository[any])(nil)

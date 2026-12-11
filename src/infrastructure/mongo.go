@@ -210,6 +210,37 @@ func (repo MongoRepository[T]) DeleteOne(query Query) (*DeleteResult, error) {
 	}, err
 }
 
+// Creates indices for the collection.
+func (repo MongoRepository[T]) CreateIndices(indices []IndexKeyMap) error {
+	client := repo.db.Connect()
+	collection := client.Database(constants.DatabaseName).Collection(repo.tableName)
+	context := context.Background()
+
+	for _, indexKeyMap := range indices {
+		indexOpts, ok := indexKeyMap.Options.(*options.IndexOptions)
+		if !ok {
+			return constants.ErrMongo
+		}
+
+		_, err := collection.Indexes().CreateOne(
+			context,
+			mongo.IndexModel{
+				Keys:    indexKeyMap.Keys,
+				Options: indexOpts,
+			},
+		)
+
+		if err != nil {
+			return constants.MigrationError([]string{
+				repo.tableName,
+				fmt.Sprint(indexKeyMap.Keys),
+			})
+		}
+	}
+
+	return nil
+}
+
 func MongoRepositoryFactory[T any](tableName string) *MongoRepository[T] {
 	return &MongoRepository[T]{
 		db:        &MongoDatabase{},
