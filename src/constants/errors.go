@@ -9,6 +9,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
+// Error messages
 var (
 	MsgDuplicateRecord   string = "Request to create duplicate record. Please check the record id."
 	MsgNoSuchRecord      string = "No such record exists. Please check the record id."
@@ -23,9 +24,11 @@ var (
 	MsgConversion        string = "Faced an error while converting internal data. Please try again."
 	MsgUnauthorized      string = "Unauthorized to commit this action."
 	MsgMissingApiKey     string = "Key for external API is missing."
+	MsgIncorrectInput    string = "Receiving incorrect input data."
 	MsgCriticalVal       string = "Attempt to update a critical value in the DB."
 )
 
+// System errors
 var (
 	ErrDuplicateRecord   error = errors.New(MsgDuplicateRecord)
 	ErrNoSuchRecord      error = errors.New(MsgNoSuchRecord)
@@ -39,6 +42,7 @@ var (
 	ErrConversion        error = errors.New(MsgConversion)
 	ErrUnauthorized      error = errors.New(MsgUnauthorized)
 	ErrMissingApiKey     error = errors.New(MsgMissingApiKey)
+	ErrIncorrectInput    error = errors.New(MsgIncorrectInput)
 	ErrCriticalVal       error = errors.New(MsgCriticalVal)
 )
 

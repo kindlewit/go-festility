@@ -1,67 +1,158 @@
 package cinema
 
 import (
+	"strings"
+
 	"github.com/kindlewit/go-festility/src/constants"
-	database "github.com/kindlewit/go-festility/src/db"
-	"go.mongodb.org/mongo-driver/bson"
+	infra "github.com/kindlewit/go-festility/src/infrastructure"
 	"go.mongodb.org/mongo-driver/mongo/options"
 )
 
-var db = database.Database{}
+type IService interface {
+	CreateCinema(Cinema) (bool, error)
+	GetCinema(string) (Cinema, error)
+	CreateCinemaScreens([]Screen) (bool, error)
+	GetCinemaScreens(string) ([]Screen, error)
+}
+
+type CinemaScreenService struct {
+	cinemas infra.IRepository[Cinema]
+	screens infra.IRepository[Screen]
+}
 
 // Creates new cinema record.
-func CreateCinema(data Cinema) (bool, error) {
+func (service CinemaScreenService) CreateCinema(data Cinema) (bool, error) {
 	// Ensure no other record has the same ID or Name (duplicate)
-	query := bson.M{"$or": []bson.M{{"id": data.Id}, {"name": data.Name}}}
-	if !(_isUnique(constants.TableCinema, query)) {
-		defer db.Disconnect()
+	query := infra.Query{
+		"$or": []infra.Query{
+			{"id": data.Id},
+			{"name": data.Name},
+		},
+	}
+
+	if !(isUniqueCinema(query)) {
 		return false, constants.ErrDuplicateRecord // Record already present
 	}
 
-	success, err := db.Insert(constants.TableCinema, data)
-	defer db.Disconnect()
-	return success.InsertedID != nil, constants.DetermineInternalErrMsg(err)
+	success, err := service.cinemas.Insert(data)
+	return success.ID != nil, constants.DetermineInternalErrMsg(err)
 }
 
 // Fetches the cinema record by id.
-func GetCinema(cinemaId string) (doc Cinema, err error) {
-	query := bson.M{"id": cinemaId}
-	data, err := db.Retrieve(constants.TableCinema, query)
-	defer db.Disconnect()
+func (service CinemaScreenService) GetCinema(cinemaId string) (doc Cinema, err error) {
+	query := infra.Query{"id": cinemaId}
+
+	data, err := service.cinemas.Retrieve(query)
 	if err != nil {
 		return doc, constants.DetermineInternalErrMsg(err)
 	}
 
-	err = bson.Unmarshal(data, &doc)
-	return doc, constants.DetermineInternalErrMsg(err)
+	return *data, constants.DetermineInternalErrMsg(err)
 }
 
 // Fetches multiple cinema records.
-func GetCinemasInBulk(cinemaIdList []string) (docs []Cinema, err error) {
+func (service CinemaScreenService) GetCinemasByIds(cinemaIds []string) (docs []Cinema, err error) {
 	// TODO: include limit to reduce DB querying
-	query := bson.M{"id": bson.M{"$in": cinemaIdList}}
+	query := infra.Query{"id": infra.Query{"$in": cinemaIds}}
 	opts := options.Find() // TODO: optimize search using options
-	cursor, err := db.RetrieveMany(constants.TableCinema, query, opts)
-	defer db.Disconnect()
 
+	cursor, err := service.cinemas.RetrieveMany(query, opts)
 	if err != nil {
 		return docs, constants.DetermineInternalErrMsg(err)
 	}
 
-	docs, err = _getCinemasFromCursor(cursor)
+	docs, err = iterateCinemas(cursor)
+	return docs, constants.DetermineInternalErrMsg(err)
+}
+
+// Creates multiple new screen records.
+func (service CinemaScreenService) CreateCinemaScreens(screens []Screen) (success bool, err error) {
+
+	if !(verifyScreensAreAtSameCinema(screens)) {
+		return false, constants.ErrIncorrectInput
+	}
+
+	data := make([]interface{}, len(screens))
+	for i, s := range screens {
+		s.Id = strings.TrimSpace(s.Id)
+		s.Name = strings.TrimSpace(s.Name)
+		s.CinemaId = strings.TrimSpace(s.CinemaId)
+		data[i] = s
+	}
+
+	result, err := service.screens.InsertMany(data)
+
+	if err != nil {
+		return false, constants.DetermineInternalErrMsg(err)
+	}
+
+	return result.IDs != nil, nil
+}
+
+// Fetches screens for a cinema by cinema id.
+func (service CinemaScreenService) GetCinemaScreens(cinemaId string) (docs []Screen, err error) {
+	query := infra.Query{"cinema_id": cinemaId}
+	opts := options.Find() // TODO: optimize search using options
+
+	cursor, err := service.screens.RetrieveMany(query, opts)
+	if err != nil {
+		return docs, constants.DetermineInternalErrMsg(err)
+	}
+
+	docs, err = iterateScreens(cursor)
+	return docs, constants.DetermineInternalErrMsg(err)
+}
+
+// Fetches one screen record by screen id.
+func (service CinemaScreenService) GetScreen(screenId string) (doc Screen, err error) {
+	query := infra.Query{"id": screenId}
+	data, err := service.screens.Retrieve(query)
+	if err != nil {
+		return doc, constants.DetermineInternalErrMsg(err)
+	}
+
+	return *data, constants.DetermineInternalErrMsg(err)
+}
+
+// Fetches multiple screen records.
+func (service CinemaScreenService) GetScreensInBulk(screenList []string) (docs []Screen, err error) {
+	query := infra.Query{"id": infra.Query{"$in": screenList}}
+	opts := options.Find() // TODO: optimize search using options
+
+	cursor, err := service.screens.RetrieveMany(query, opts)
+	if err != nil {
+		return docs, constants.DetermineInternalErrMsg(err)
+	}
+
+	docs, err = iterateScreens(cursor)
 	return docs, constants.DetermineInternalErrMsg(err)
 }
 
 // Replaces a cinema record by id.
-func ReplaceCinema(cinemaId string, replacement Cinema) (success bool, err error) {
+func (service CinemaScreenService) ReplaceCinema(cinemaId string, replacement Cinema) (success bool, err error) {
 	if replacement.Id != cinemaId {
 		// Trying to update screen ID
 		return false, constants.ErrCriticalVal
 	}
-	query := bson.M{"id": cinemaId}
-	result, err := db.Replace(constants.TableCinema, query, replacement)
-	defer db.Disconnect()
 
+	query := infra.Query{"id": cinemaId}
+	result, err := service.cinemas.Replace(query, replacement)
+	if err != nil {
+		return false, constants.DetermineInternalErrMsg(err)
+	}
+
+	return result.ModifiedCount > 0, constants.DetermineInternalErrMsg(err)
+}
+
+// Replaces a screen record by id.
+func (service CinemaScreenService) ReplaceScreen(screenId string, replacement Screen) (success bool, err error) {
+	if replacement.Id != screenId {
+		// Trying to update screen ID
+		return false, constants.ErrCriticalVal
+	}
+
+	query := infra.Query{"id": screenId}
+	result, err := service.screens.Replace(query, replacement)
 	if err != nil {
 		return false, constants.DetermineInternalErrMsg(err)
 	}
@@ -70,9 +161,8 @@ func ReplaceCinema(cinemaId string, replacement Cinema) (success bool, err error
 }
 
 // Deletes the cinema record by id.
-func DeleteCinema(cinemaId string) (bool, error) {
-	query := bson.M{"id": cinemaId}
-	success, err := db.DeleteOne(constants.TableCinema, query)
-	defer db.Disconnect()
+func (service CinemaScreenService) DeleteCinema(cinemaId string) (bool, error) {
+	query := infra.Query{"id": cinemaId}
+	success, err := service.cinemas.DeleteOne(query)
 	return success.DeletedCount > 0, constants.DetermineInternalErrMsg(err)
 }

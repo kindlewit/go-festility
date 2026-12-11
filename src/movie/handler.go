@@ -7,22 +7,27 @@ import (
 	"github.com/kindlewit/go-festility/src/constants"
 )
 
+var gateway IHttpMovieGateway = MovieGateway{}
+var service IService = MovieService{
+	gateway: gateway,
+}
+
 // Handles requests to get one movie.
 func HandleGetMovie(c *gin.Context) {
 	id := c.Param("id")
 
-	movieRecord, err := GetMovie(id)
+	movie, err := service.GetMovie(id)
 	if err != nil {
 		constants.HandleError(c, err)
 		return
 	}
-	movieDoc := convertTMDBtoMovie(movieRecord)
 
-	dirList, err := GetDirector(id)
+	dirs, err := service.GetDirector(id)
 	if err != nil {
 		constants.HandleError(c, err)
+		return
 	}
-	movieDoc.Directors = dirList
+	movie.Directors = dirs
 
-	c.JSON(http.StatusOK, movieDoc)
+	c.JSON(http.StatusOK, movie)
 }

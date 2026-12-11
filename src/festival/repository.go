@@ -5,10 +5,12 @@ import (
 	"fmt"
 
 	"github.com/kindlewit/go-festility/src/constants"
-	"go.mongodb.org/mongo-driver/mongo"
+	infra "github.com/kindlewit/go-festility/src/infrastructure"
 )
 
-func _getFestivalsFromCursor(cursor *mongo.Cursor) (docs []Fest, err error) {
+var repo = infra.MongoRepositoryFactory[Fest](constants.TableFestival)
+
+func iterateFestivals(cursor infra.CursorResult) (docs []Fest, err error) {
 	// Create temp context for cursor
 	ctx, cancel := context.WithTimeout(context.Background(), constants.CursorTimeout)
 	defer cancel()

@@ -7,6 +7,10 @@
 `GOROOT=go/installed/dir`
 
 ```
+go mod vendor
+
+# THEN 
+
 go build
 ```
 
@@ -19,6 +23,12 @@ go run <package-name>
 ```
 
 which should start the server
+
+## Test
+
+```
+go test ./src/...
+```
 
 ## Run on Docker
 

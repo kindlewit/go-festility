@@ -1,0 +1,929 @@
+{
+  "yaakVersion": "2026.8.1",
+  "yaakSchema": 4,
+  "timestamp": "2026-11-17T03:02:16.923036",
+  "resources": {
+    "workspaces": [
+      {
+        "model": "workspace",
+        "id": "wk_WhbcX8XpYb",
+        "createdAt": "2026-11-16T03:10:07.160573",
+        "updatedAt": "2026-11-16T03:10:07.160574",
+        "authentication": {},
+        "authenticationType": null,
+        "description": "",
+        "headers": [],
+        "name": "Festility",
+        "encryptionKeyChallenge": null,
+        "settingValidateCertificates": true,
+        "settingFollowRedirects": true,
+        "settingRequestTimeout": 0,
+        "settingRequestMessageSize": 67108864,
+        "settingDnsOverrides": [],
+        "settingSendCookies": true,
+        "settingStoreCookies": true,
+        "settingHttpVersion": "auto"
+      }
+    ],
+    "environments": [],
+    "folders": [
+      {
+        "model": "folder",
+        "id": "fl_W4qvJUs8Gx",
+        "createdAt": "2026-11-17T02:01:28.010102",
+        "updatedAt": "2026-11-17T02:01:28.010103",
+        "workspaceId": "wk_WhbcX8XpYb",
+        "folderId": null,
+        "authentication": {},
+        "authenticationType": null,
+        "description": "",
+        "headers": [],
+        "name": "Cinema",
+        "sortPriority": -1794880888007.0,
+        "settingSendCookies": {
+          "enabled": false,
+          "value": true
+        },
+        "settingStoreCookies": {
+          "enabled": false,
+          "value": true
+        },
+        "settingValidateCertificates": {
+          "enabled": false,
+          "value": true
+        },
+        "settingFollowRedirects": {
+          "enabled": false,
+          "value": true
+        },
+        "settingRequestTimeout": {
+          "enabled": false,
+          "value": 0
+        },
+        "settingRequestMessageSize": {
+          "enabled": false,
+          "value": 67108864
+        },
+        "settingHttpVersion": {
+          "enabled": false,
+          "value": "auto"
+        }
+      },
+      {
+        "model": "folder",
+        "id": "fl_99Rr5Yb5YT",
+        "createdAt": "2026-11-17T00:00:00",
+        "updatedAt": "2026-11-17T00:00:00",
+        "workspaceId": "wk_WhbcX8XpYb",
+        "folderId": null,
+        "authentication": {},
+        "authenticationType": null,
+        "description": "",
+        "headers": [],
+        "name": "Schedule",
+        "sortPriority": 0.0,
+        "settingSendCookies": {
+          "enabled": false,
+          "value": true
+        },
+        "settingStoreCookies": {
+          "enabled": false,
+          "value": true
+        },
+        "settingValidateCertificates": {
+          "enabled": false,
+          "value": true
+        },
+        "settingFollowRedirects": {
+          "enabled": false,
+          "value": true
+        },
+        "settingRequestTimeout": {
+          "enabled": false,
+          "value": 0
+        },
+        "settingRequestMessageSize": {
+          "enabled": false,
+          "value": 67108864
+        },
+        "settingHttpVersion": {
+          "enabled": false,
+          "value": "auto"
+        }
+      },
+      {
+        "model": "folder",
+        "id": "fl_2eoihWD3NG",
+        "createdAt": "2026-11-17T00:00:00",
+        "updatedAt": "2026-11-17T00:00:00",
+        "workspaceId": "wk_WhbcX8XpYb",
+        "folderId": null,
+        "authentication": {},
+        "authenticationType": null,
+        "description": "",
+        "headers": [],
+        "name": "List",
+        "sortPriority": 0.0,
+        "settingSendCookies": {
+          "enabled": false,
+          "value": true
+        },
+        "settingStoreCookies": {
+          "enabled": false,
+          "value": true
+        },
+        "settingValidateCertificates": {
+          "enabled": false,
+          "value": true
+        },
+        "settingFollowRedirects": {
+          "enabled": false,
+          "value": true
+        },
+        "settingRequestTimeout": {
+          "enabled": false,
+          "value": 0
+        },
+        "settingRequestMessageSize": {
+          "enabled": false,
+          "value": 67108864
+        },
+        "settingHttpVersion": {
+          "enabled": false,
+          "value": "auto"
+        }
+      },
+      {
+        "model": "folder",
+        "id": "fl_sqxjecUDVC",
+        "createdAt": "2026-11-17T00:00:00",
+        "updatedAt": "2026-11-17T00:00:00",
+        "workspaceId": "wk_WhbcX8XpYb",
+        "folderId": null,
+        "authentication": {},
+        "authenticationType": null,
+        "description": "",
+        "headers": [],
+        "name": "Movie",
+        "sortPriority": 0.0,
+        "settingSendCookies": {
+          "enabled": false,
+          "value": true
+        },
+        "settingStoreCookies": {
+          "enabled": false,
+          "value": true
+        },
+        "settingValidateCertificates": {
+          "enabled": false,
+          "value": true
+        },
+        "settingFollowRedirects": {
+          "enabled": false,
+          "value": true
+        },
+        "settingRequestTimeout": {
+          "enabled": false,
+          "value": 0
+        },
+        "settingRequestMessageSize": {
+          "enabled": false,
+          "value": 67108864
+        },
+        "settingHttpVersion": {
+          "enabled": false,
+          "value": "auto"
+        }
+      },
+      {
+        "model": "folder",
+        "id": "fl_EyBPQUShm8",
+        "createdAt": "2026-11-17T00:00:00",
+        "updatedAt": "2026-11-17T00:00:00",
+        "workspaceId": "wk_WhbcX8XpYb",
+        "folderId": null,
+        "authentication": {},
+        "authenticationType": null,
+        "description": "",
+        "headers": [],
+        "name": "Fest",
+        "sortPriority": 0.0,
+        "settingSendCookies": {
+          "enabled": false,
+          "value": true
+        },
+        "settingStoreCookies": {
+          "enabled": false,
+          "value": true
+        },
+        "settingValidateCertificates": {
+          "enabled": false,
+          "value": true
+        },
+        "settingFollowRedirects": {
+          "enabled": false,
+          "value": true
+        },
+        "settingRequestTimeout": {
+          "enabled": false,
+          "value": 0
+        },
+        "settingRequestMessageSize": {
+          "enabled": false,
+          "value": 67108864
+        },
+        "settingHttpVersion": {
+          "enabled": false,
+          "value": "auto"
+        }
+      }
+    ],
+    "httpRequests": [
+      {
+        "model": "http_request",
+        "id": "rq_TMLxhGxuQV",
+        "createdAt": "2026-11-17T02:45:57.716023",
+        "updatedAt": "2026-11-17T02:48:12.025737",
+        "workspaceId": "wk_WhbcX8XpYb",
+        "folderId": "fl_W4qvJUs8Gx",
+        "authentication": {},
+        "authenticationType": null,
+        "body": {
+          "text": "[\n  {\n    \"name\": \"Seasons\"\n  },\n  {\n    \"name\": \"Main\"\n  },\n  {\n    \"name\": \"Screen 5\"\n  }\n]"
+        },
+        "bodyType": "application/json",
+        "description": "",
+        "headers": [
+          {
+            "enabled": true,
+            "name": "Content-Type",
+            "value": "application/json",
+            "id": "rZ0AIHESfd"
+          }
+        ],
+        "method": "POST",
+        "name": "Create screens",
+        "sortPriority": -3000.0,
+        "url": "http://localhost:8080/cinema/347/screen",
+        "urlParameters": [],
+        "settingSendCookies": {
+          "enabled": false,
+          "value": true
+        },
+        "settingStoreCookies": {
+          "enabled": false,
+          "value": true
+        },
+        "settingValidateCertificates": {
+          "enabled": false,
+          "value": true
+        },
+        "settingFollowRedirects": {
+          "enabled": false,
+          "value": true
+        },
+        "settingRequestTimeout": {
+          "enabled": false,
+          "value": 0
+        },
+        "settingHttpVersion": {
+          "enabled": false,
+          "value": "auto"
+        }
+      },
+      {
+        "model": "http_request",
+        "id": "rq_k6BjBh94XB",
+        "createdAt": "2026-11-17T02:34:38.994180",
+        "updatedAt": "2026-11-17T02:45:53.541768",
+        "workspaceId": "wk_WhbcX8XpYb",
+        "folderId": "fl_W4qvJUs8Gx",
+        "authentication": {},
+        "authenticationType": null,
+        "body": {},
+        "bodyType": null,
+        "description": "",
+        "headers": [],
+        "method": "GET",
+        "name": "Get cinema screens",
+        "sortPriority": -3000.0,
+        "url": "http://localhost:8080/cinema/347/screen",
+        "urlParameters": [],
+        "settingSendCookies": {
+          "enabled": false,
+          "value": true
+        },
+        "settingStoreCookies": {
+          "enabled": false,
+          "value": true
+        },
+        "settingValidateCertificates": {
+          "enabled": false,
+          "value": true
+        },
+        "settingFollowRedirects": {
+          "enabled": false,
+          "value": true
+        },
+        "settingRequestTimeout": {
+          "enabled": false,
+          "value": 0
+        },
+        "settingHttpVersion": {
+          "enabled": false,
+          "value": "auto"
+        }
+      },
+      {
+        "model": "http_request",
+        "id": "rq_m9cZfKdJuo",
+        "createdAt": "2026-11-17T02:02:36.515231",
+        "updatedAt": "2026-11-17T02:23:53.997650",
+        "workspaceId": "wk_WhbcX8XpYb",
+        "folderId": "fl_W4qvJUs8Gx",
+        "authentication": {},
+        "authenticationType": null,
+        "body": {
+          "text": "{\n  \"id\": \"400\",\n  \"name\": \"Cinema 4\",\n  \"address\": \"400 Cinema street\",\n  \"city\": \"Hollywood\"\n}"
+        },
+        "bodyType": "application/json",
+        "description": "",
+        "headers": [
+          {
+            "enabled": true,
+            "name": "Content-Type",
+            "value": "application/json",
+            "id": "JrKGcBGtd2"
+          }
+        ],
+        "method": "POST",
+        "name": "Create new cinema",
+        "sortPriority": 0.0,
+        "url": "http://localhost:8080/cinema",
+        "urlParameters": [],
+        "settingSendCookies": {
+          "enabled": false,
+          "value": true
+        },
+        "settingStoreCookies": {
+          "enabled": false,
+          "value": true
+        },
+        "settingValidateCertificates": {
+          "enabled": false,
+          "value": true
+        },
+        "settingFollowRedirects": {
+          "enabled": false,
+          "value": true
+        },
+        "settingRequestTimeout": {
+          "enabled": false,
+          "value": 0
+        },
+        "settingHttpVersion": {
+          "enabled": false,
+          "value": "auto"
+        }
+      },
+      {
+        "model": "http_request",
+        "id": "rq_3iE4qP4nbr",
+        "createdAt": "2026-11-17T01:51:42.307805",
+        "updatedAt": "2026-11-17T02:23:53.998488",
+        "workspaceId": "wk_WhbcX8XpYb",
+        "folderId": "fl_W4qvJUs8Gx",
+        "authentication": {},
+        "authenticationType": null,
+        "body": {},
+        "bodyType": null,
+        "description": "",
+        "headers": [],
+        "method": "GET",
+        "name": "Get one cinema",
+        "sortPriority": 1000.0,
+        "url": "http://localhost:8080/cinema/200",
+        "urlParameters": [],
+        "settingSendCookies": {
+          "enabled": false,
+          "value": true
+        },
+        "settingStoreCookies": {
+          "enabled": false,
+          "value": true
+        },
+        "settingValidateCertificates": {
+          "enabled": false,
+          "value": true
+        },
+        "settingFollowRedirects": {
+          "enabled": false,
+          "value": true
+        },
+        "settingRequestTimeout": {
+          "enabled": false,
+          "value": 0
+        },
+        "settingHttpVersion": {
+          "enabled": false,
+          "value": "auto"
+        }
+      },
+      {
+        "model": "http_request",
+        "id": "rq_qki6fhxQgH",
+        "createdAt": "2026-11-17T01:39:52.756385",
+        "updatedAt": "2026-11-17T02:23:47.970178",
+        "workspaceId": "wk_WhbcX8XpYb",
+        "folderId": "fl_EyBPQUShm8",
+        "authentication": {},
+        "authenticationType": null,
+        "body": {},
+        "bodyType": null,
+        "description": "",
+        "headers": [],
+        "method": "GET",
+        "name": "Get one fest",
+        "sortPriority": 333.3333333333333,
+        "url": "http://localhost:8080/fest/123",
+        "urlParameters": [
+          {
+            "enabled": true,
+            "name": "limit",
+            "value": "10",
+            "id": "tMNvcweEeD"
+          },
+          {
+            "enabled": false,
+            "name": "skip",
+            "value": "3",
+            "id": "fiaSdUmn7B"
+          },
+          {
+            "enabled": true,
+            "name": "",
+            "value": "",
+            "id": "GywKNaJuRy"
+          }
+        ],
+        "settingSendCookies": {
+          "enabled": false,
+          "value": true
+        },
+        "settingStoreCookies": {
+          "enabled": false,
+          "value": true
+        },
+        "settingValidateCertificates": {
+          "enabled": false,
+          "value": true
+        },
+        "settingFollowRedirects": {
+          "enabled": false,
+          "value": true
+        },
+        "settingRequestTimeout": {
+          "enabled": false,
+          "value": 0
+        },
+        "settingHttpVersion": {
+          "enabled": false,
+          "value": "auto"
+        }
+      },
+      {
+        "model": "http_request",
+        "id": "rq_sSHDxoZkKQ",
+        "createdAt": "2026-11-17T00:00:00",
+        "updatedAt": "2026-11-17T00:00:00",
+        "workspaceId": "wk_WhbcX8XpYb",
+        "folderId": "fl_99Rr5Yb5YT",
+        "authentication": {},
+        "authenticationType": null,
+        "body": {
+          "text": "[\n  {\n    \"slot_type\": \"movie\",\n    \"movie_id\": 743563,\n    \"start_time\": 1639105200\n  },\n  {\n    \"slot_type\": \"movie\",\n    \"movie_id\": 587030,\n    \"start_time\": 1639128600\n  },\n  {\n    \"slot_type\": \"interview\",\n    \"title\": \"Baradwaj talks with Lokesh Kanagaraj\",\n    \"start_time\": 1639546200,\n    \"duration\": 120\n  }\n]"
+        },
+        "bodyType": "application/json",
+        "description": "Postman test script (not executable in Insomnia): `var jsonData = pm.response.json(); pm.globals.set(\"sid\", jsonData.schedule_id);`\n\nAfter sending, set the active environment's `sid` value to the response `schedule_id`.",
+        "headers": [
+          {
+            "enabled": true,
+            "name": "Content-Type",
+            "value": "application/json",
+            "id": null
+          }
+        ],
+        "method": "POST",
+        "name": "Create Schedule",
+        "sortPriority": -3000.0,
+        "url": "http://localhost:8080/fest/${[fid ]}/schedule",
+        "urlParameters": [],
+        "settingSendCookies": {
+          "enabled": false,
+          "value": true
+        },
+        "settingStoreCookies": {
+          "enabled": false,
+          "value": true
+        },
+        "settingValidateCertificates": {
+          "enabled": false,
+          "value": true
+        },
+        "settingFollowRedirects": {
+          "enabled": false,
+          "value": true
+        },
+        "settingRequestTimeout": {
+          "enabled": false,
+          "value": 0
+        },
+        "settingHttpVersion": {
+          "enabled": false,
+          "value": "auto"
+        }
+      },
+      {
+        "model": "http_request",
+        "id": "rq_SPP84MrK2f",
+        "createdAt": "2026-11-17T00:00:00",
+        "updatedAt": "2026-11-17T00:00:00",
+        "workspaceId": "wk_WhbcX8XpYb",
+        "folderId": "fl_99Rr5Yb5YT",
+        "authentication": {},
+        "authenticationType": null,
+        "body": {},
+        "bodyType": null,
+        "description": "",
+        "headers": [],
+        "method": "GET",
+        "name": "Get Schedule",
+        "sortPriority": -2000.0,
+        "url": "http://localhost:8080/fest/${[fid ]}/schedule/${[sid ]}",
+        "urlParameters": [],
+        "settingSendCookies": {
+          "enabled": false,
+          "value": true
+        },
+        "settingStoreCookies": {
+          "enabled": false,
+          "value": true
+        },
+        "settingValidateCertificates": {
+          "enabled": false,
+          "value": true
+        },
+        "settingFollowRedirects": {
+          "enabled": false,
+          "value": true
+        },
+        "settingRequestTimeout": {
+          "enabled": false,
+          "value": 0
+        },
+        "settingHttpVersion": {
+          "enabled": false,
+          "value": "auto"
+        }
+      },
+      {
+        "model": "http_request",
+        "id": "rq_rNHWQfj8qm",
+        "createdAt": "2026-11-17T00:00:00",
+        "updatedAt": "2026-11-17T00:00:00",
+        "workspaceId": "wk_WhbcX8XpYb",
+        "folderId": "fl_99Rr5Yb5YT",
+        "authentication": {},
+        "authenticationType": null,
+        "body": {},
+        "bodyType": null,
+        "description": "",
+        "headers": [],
+        "method": "GET",
+        "name": "Get Default Schedule",
+        "sortPriority": -1000.0,
+        "url": "http://localhost:8080/fest/${[fid ]}/schedule",
+        "urlParameters": [
+          {
+            "enabled": true,
+            "name": "date",
+            "value": "2021-12-10",
+            "id": null
+          }
+        ],
+        "settingSendCookies": {
+          "enabled": false,
+          "value": true
+        },
+        "settingStoreCookies": {
+          "enabled": false,
+          "value": true
+        },
+        "settingValidateCertificates": {
+          "enabled": false,
+          "value": true
+        },
+        "settingFollowRedirects": {
+          "enabled": false,
+          "value": true
+        },
+        "settingRequestTimeout": {
+          "enabled": false,
+          "value": 0
+        },
+        "settingHttpVersion": {
+          "enabled": false,
+          "value": "auto"
+        }
+      },
+      {
+        "model": "http_request",
+        "id": "rq_5zQNYyiPH3",
+        "createdAt": "2026-11-17T00:00:00",
+        "updatedAt": "2026-11-17T00:00:00",
+        "workspaceId": "wk_WhbcX8XpYb",
+        "folderId": "fl_2eoihWD3NG",
+        "authentication": {},
+        "authenticationType": null,
+        "body": {},
+        "bodyType": null,
+        "description": "",
+        "headers": [],
+        "method": "GET",
+        "name": "Get List of Movies",
+        "sortPriority": -1000.0,
+        "url": "http://localhost:8080/list/367",
+        "urlParameters": [],
+        "settingSendCookies": {
+          "enabled": false,
+          "value": true
+        },
+        "settingStoreCookies": {
+          "enabled": false,
+          "value": true
+        },
+        "settingValidateCertificates": {
+          "enabled": false,
+          "value": true
+        },
+        "settingFollowRedirects": {
+          "enabled": false,
+          "value": true
+        },
+        "settingRequestTimeout": {
+          "enabled": false,
+          "value": 0
+        },
+        "settingHttpVersion": {
+          "enabled": false,
+          "value": "auto"
+        }
+      },
+      {
+        "model": "http_request",
+        "id": "rq_Gr8VSjSmrT",
+        "createdAt": "2026-11-17T00:00:00",
+        "updatedAt": "2026-11-17T00:00:00",
+        "workspaceId": "wk_WhbcX8XpYb",
+        "folderId": "fl_sqxjecUDVC",
+        "authentication": {},
+        "authenticationType": null,
+        "body": {},
+        "bodyType": null,
+        "description": "",
+        "headers": [],
+        "method": "GET",
+        "name": "Get Movie",
+        "sortPriority": -2000.0,
+        "url": "http://localhost:8080/movie/662286",
+        "urlParameters": [],
+        "settingSendCookies": {
+          "enabled": false,
+          "value": true
+        },
+        "settingStoreCookies": {
+          "enabled": false,
+          "value": true
+        },
+        "settingValidateCertificates": {
+          "enabled": false,
+          "value": true
+        },
+        "settingFollowRedirects": {
+          "enabled": false,
+          "value": true
+        },
+        "settingRequestTimeout": {
+          "enabled": false,
+          "value": 0
+        },
+        "settingHttpVersion": {
+          "enabled": false,
+          "value": "auto"
+        }
+      },
+      {
+        "model": "http_request",
+        "id": "rq_zPQTnvKizW",
+        "createdAt": "2026-11-17T00:00:00",
+        "updatedAt": "2026-11-17T00:00:00",
+        "workspaceId": "wk_WhbcX8XpYb",
+        "folderId": "fl_sqxjecUDVC",
+        "authentication": {},
+        "authenticationType": null,
+        "body": {},
+        "bodyType": null,
+        "description": "",
+        "headers": [],
+        "method": "GET",
+        "name": "Get All Movies",
+        "sortPriority": -1000.0,
+        "url": "http://localhost:8080/movies",
+        "urlParameters": [],
+        "settingSendCookies": {
+          "enabled": false,
+          "value": true
+        },
+        "settingStoreCookies": {
+          "enabled": false,
+          "value": true
+        },
+        "settingValidateCertificates": {
+          "enabled": false,
+          "value": true
+        },
+        "settingFollowRedirects": {
+          "enabled": false,
+          "value": true
+        },
+        "settingRequestTimeout": {
+          "enabled": false,
+          "value": 0
+        },
+        "settingHttpVersion": {
+          "enabled": false,
+          "value": "auto"
+        }
+      },
+      {
+        "model": "http_request",
+        "id": "rq_pD4U25jMMT",
+        "createdAt": "2026-11-17T00:00:00",
+        "updatedAt": "2026-11-17T02:23:40.477247",
+        "workspaceId": "wk_WhbcX8XpYb",
+        "folderId": "fl_EyBPQUShm8",
+        "authentication": {},
+        "authenticationType": null,
+        "body": {
+          "text": "{\n    \"id\": \"Fest2022\",\n    \"name\": \"Film Festival 2022\",\n    \"from_date\": 1656223288,\n    \"to_date\": 1656823288\n}"
+        },
+        "bodyType": "application/json",
+        "description": "Postman test script (not executable in Insomnia): `var jsonData = pm.response.json(); pm.globals.set(\"fid\", jsonData.id);`\n\nAfter sending, set the active environment's `fid` value to the response `id`.",
+        "headers": [
+          {
+            "enabled": true,
+            "name": "Content-Type",
+            "value": "application/json",
+            "id": null
+          }
+        ],
+        "method": "POST",
+        "name": "Create Fest",
+        "sortPriority": 2000.0,
+        "url": "http://localhost:8080/fest",
+        "urlParameters": [],
+        "settingSendCookies": {
+          "enabled": false,
+          "value": true
+        },
+        "settingStoreCookies": {
+          "enabled": false,
+          "value": true
+        },
+        "settingValidateCertificates": {
+          "enabled": false,
+          "value": true
+        },
+        "settingFollowRedirects": {
+          "enabled": false,
+          "value": true
+        },
+        "settingRequestTimeout": {
+          "enabled": false,
+          "value": 0
+        },
+        "settingHttpVersion": {
+          "enabled": false,
+          "value": "auto"
+        }
+      },
+      {
+        "model": "http_request",
+        "id": "rq_LjsxtzJit4",
+        "createdAt": "2026-11-17T00:00:00",
+        "updatedAt": "2026-11-17T02:23:40.478019",
+        "workspaceId": "wk_WhbcX8XpYb",
+        "folderId": "fl_EyBPQUShm8",
+        "authentication": {},
+        "authenticationType": null,
+        "body": {},
+        "bodyType": null,
+        "description": "",
+        "headers": [],
+        "method": "GET",
+        "name": "Get Fest",
+        "sortPriority": 3000.0,
+        "url": "http://localhost:8080/fest/${[fid ]}",
+        "urlParameters": [],
+        "settingSendCookies": {
+          "enabled": false,
+          "value": true
+        },
+        "settingStoreCookies": {
+          "enabled": false,
+          "value": true
+        },
+        "settingValidateCertificates": {
+          "enabled": false,
+          "value": true
+        },
+        "settingFollowRedirects": {
+          "enabled": false,
+          "value": true
+        },
+        "settingRequestTimeout": {
+          "enabled": false,
+          "value": 0
+        },
+        "settingHttpVersion": {
+          "enabled": false,
+          "value": "auto"
+        }
+      },
+      {
+        "model": "http_request",
+        "id": "rq_BMfJyUR8VV",
+        "createdAt": "2026-11-16T03:46:23.386383",
+        "updatedAt": "2026-11-17T02:23:40.476523",
+        "workspaceId": "wk_WhbcX8XpYb",
+        "folderId": "fl_EyBPQUShm8",
+        "authentication": {},
+        "authenticationType": null,
+        "body": {},
+        "bodyType": null,
+        "description": "",
+        "headers": [],
+        "method": "GET",
+        "name": "Get many fest",
+        "sortPriority": 1000.0,
+        "url": "http://localhost:8080/fest",
+        "urlParameters": [
+          {
+            "enabled": true,
+            "name": "limit",
+            "value": "10",
+            "id": "tMNvcweEeD"
+          },
+          {
+            "enabled": false,
+            "name": "skip",
+            "value": "3",
+            "id": "fiaSdUmn7B"
+          },
+          {
+            "enabled": true,
+            "name": "",
+            "value": "",
+            "id": "GywKNaJuRy"
+          }
+        ],
+        "settingSendCookies": {
+          "enabled": false,
+          "value": true
+        },
+        "settingStoreCookies": {
+          "enabled": false,
+          "value": true
+        },
+        "settingValidateCertificates": {
+          "enabled": false,
+          "value": true
+        },
+        "settingFollowRedirects": {
+          "enabled": false,
+          "value": true
+        },
+        "settingRequestTimeout": {
+          "enabled": false,
+          "value": 0
+        },
+        "settingHttpVersion": {
+          "enabled": false,
+          "value": "auto"
+        }
+      }
+    ],
+    "grpcRequests": [],
+    "websocketRequests": []
+  }
+}

@@ -6,10 +6,11 @@ import (
 )
 
 func main() {
-	app := gin.Default() // Equivalent to app in express
+	app := gin.Default()
 
-	// services.Migrate(); // Migrate to setup db schema
+	// TODO: add CORS middleware
+	// services.Migrate()
 	api.SetupRouter(app)
 
-	app.Run() // Start the server
+	app.Run()
 }
