@@ -24,6 +24,12 @@ go run <package-name>
 
 which should start the server
 
+## Test
+
+```
+go test ./src/...
+```
+
 ## Run on Docker
 
 Run the following in the root dir of the project
